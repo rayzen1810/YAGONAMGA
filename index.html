@@ -1,0 +1,65 @@
+
+<section class="story apology">
+  <div class="card">
+    <div class="eyebrow">YURAKDAN ❤️</div>
+    <h2>Meni kechiring, Shodiyonam.</h2>
+    <p>
+      Sizni hafa qilib qo‘yganim uchun chin dildan uzr so‘rayman.
+      Sizga og‘ir botgan gaplarim uchun afsusdaman.
+    </p>
+    <p>
+      Siz men uchun qadrlisiz. Shu sababli bu kichkina sahifani
+      shunchaki ko‘nglingizni olish uchun tayyorladim.
+    </p>
+    <p class="signature">— Sizni xafa qilishni istamagan odamdan ❤️</p>
+  </div>
+</section>
+
+</main>
+
+<script>
+const music = document.getElementById('music');
+const musicBtn = document.getElementById('musicBtn');
+const toast = document.getElementById('toast');
+const openBtn = document.getElementById('openBtn');
+const noBtn = document.getElementById('noBtn');
+const yesBtn = document.getElementById('yesBtn');
+
+function showToast(t){
+  toast.textContent=t; toast.classList.add('show');
+  setTimeout(()=>toast.classList.remove('show'),1800);
+}
+musicBtn.addEventListener('click', async ()=>{
+  try{
+    if(music.paused){ await music.play(); musicBtn.textContent='❚❚'; showToast('Musiqa yoqildi ❤️'); }
+    else{ music.pause(); musicBtn.textContent='♫'; showToast('Musiqa to‘xtatildi'); }
+  }catch(e){ showToast('Musiqani qayta bosib ko‘ring'); }
+});
+openBtn.addEventListener('click', ()=>{
+  document.getElementById('story').scrollIntoView({behavior:'smooth'});
+  music.play().then(()=>{musicBtn.textContent='❚❚';}).catch(()=>{});
+});
+
+let noMoves=0;
+noBtn.addEventListener('mouseenter', moveNo);
+noBtn.addEventListener('touchstart', (e)=>{ e.preventDefault(); moveNo(); }, {passive:false});
+function moveNo(){
+  noMoves++;
+  const x=(Math.random()*180)-90, y=(Math.random()*90)-45;
+  noBtn.style.transform=`translate(${x}px,${y}px)`;
+  if(noMoves===2) noBtn.textContent='Hali ham o‘ylaysizmi? 😄';
+  if(noMoves>=4) noBtn.textContent='Bu tugma qochib ketdi 😂';
+}
+yesBtn.addEventListener('click', ()=>{
+  yesBtn.textContent='Men ham xursandman ❤️';
+  noBtn.style.display='none';
+  showToast('Kelishdik unda ❤️');
+});
+
+const io=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('on')});
+},{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>
